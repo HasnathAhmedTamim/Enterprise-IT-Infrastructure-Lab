@@ -22,9 +22,13 @@ Built to practise the day-to-day work of an IT support / system administration r
 | **Onboarding automation** | PowerShell bulk user creation from CSV: unique usernames, correct OU, group membership, forced password change, CSV log |
 | **Offboarding automation** | Disable, random password reset, strip groups, move to `Disabled Users`, write a technical clearance record |
 | **Reporting** | HTML audit report: users per department, disabled, locked-out and stale accounts, computers, GPOs |
-| **Client** | Windows 10/11 joined to the domain; policies verified with `gpresult` |
+| **Client** | Windows 10 joined to the domain; policies verified with `gpresult` |
+| **GPO documentation** | HTML summary of every GPO link, password policy, drive map and registry setting |
 
 ### Part 2 — Network (Cisco Packet Tracer)
+
+> Status: device configs and test plan are ready in [`network/configs`](network/configs) and [`docs/02-packet-tracer-guide.md`](docs/02-packet-tracer-guide.md); the `.pkt` file and screenshots are added once built in Packet Tracer.
+
 | Area | What was done |
 |---|---|
 | **L2** | VLANs per department, 802.1Q trunks, port security (sticky MAC), PortFast + BPDU Guard, unused ports shut down |
@@ -54,9 +58,13 @@ enterprise-it-lab/
 │   ├── 05-New-FileShares.ps1          # shares, NTFS permissions, wallpaper
 │   ├── 06-New-BulkUsers.ps1           # onboarding: bulk users from CSV
 │   ├── 07-Configure-GPOs.ps1          # GPOs + fine-grained password policy
+│   ├── 07b-Configure-PasswordPolicyAndDriveMaps.ps1  # domain password policy + GPP drive maps
 │   ├── 08-Disable-OffboardedUser.ps1  # offboarding / technical clearance
 │   ├── 09-Get-ADReport.ps1            # HTML audit report
+│   ├── 10-Get-GpoSummary.ps1          # HTML documentation of all GPO settings
 │   └── client/Join-LabDomain.ps1      # domain join with DNS pre-checks
+├── hyperv/                            # unattended VM build + PowerShell Direct automation
+├── evidence/                          # transcripts and reports from the real lab run
 ├── data/users.csv                     # sample employees
 ├── network/
 │   ├── configs/                       # R-HQ, R-BRANCH, R-ISP, SW-HQ, SW-BRANCH
@@ -82,20 +90,79 @@ enterprise-it-lab/
 .\05-New-FileShares.ps1
 .\06-New-BulkUsers.ps1 -CsvPath ..\data\users.csv
 .\07-Configure-GPOs.ps1
+.\07b-Configure-PasswordPolicyAndDriveMaps.ps1
+.\08-Disable-OffboardedUser.ps1 -SamAccountName farhan.ahmed -Ticket INC-1042
+.\09-Get-ADReport.ps1
+.\10-Get-GpoSummary.ps1
 ```
+
+## Lab results
+
+The Windows part was built end-to-end on Hyper-V and every policy was verified on a domain-joined client. Full script transcripts are in [`evidence/`](evidence/).
+
+| Check | Result |
+|---|---|
+| Domain `itlab.local` created, DC01 promoted | ✅ `Operation completed successfully` |
+| DHCP lease to client | ✅ WS-OPS-01 received `192.168.10.100`, DNS `192.168.10.10`, dynamic A record registered |
+| Bulk onboarding from CSV | ✅ 12 created, 0 failed — duplicate name handled as `rahim.uddin2` |
+| Client joined domain | ✅ landed in `OU=Workstations` automatically (redircmp) |
+| Computer GPOs on client | ✅ `COMP - Block USB Storage` (`Deny_All = 1`), `COMP - Screen Lock 10 min` (`600`), `Default Domain Policy` |
+| User GPOs for an Ops user | ✅ `USR - Ops Restrictions`, `USR - Corporate Wallpaper`, `USR - Drive Mappings` |
+| Drive maps with group targeting | ✅ `P:` → Public, `S:` → `Departments\Ops` only |
+| Access-based enumeration | ✅ Ops user sees only the `Ops` folder in `\\DC01\Departments` |
+| Domain password policy | ✅ 10 chars, complexity, history 10, lockout after 5 |
+| Fine-grained policy for IT admins | ✅ `PSO-IT-Admins`: 14 chars, lockout after 3 |
+| Offboarding | ✅ account disabled, groups removed, moved to `Disabled Users`, clearance record written |
 
 ## Screenshots
 
-<!-- Replace each line with your image once captured, e.g. ![ADUC](screenshots/03-aduc-ou-tree.png) -->
-| | |
+**Active Directory — department OUs and users**
+![ADUC](screenshots/03-aduc-ou-tree.png)
+
+**Group Policy summary — links, password policies, drive maps, registry settings**
+![GPO summary](screenshots/06-gpo-summary.png)
+
+**DHCP lease and dynamic DNS record for the client**
+| DHCP address leases | DNS forward zone |
 |---|---|
-| AD OU structure | `screenshots/03-aduc-ou-tree.png` |
-| Bulk user creation | `screenshots/04-bulk-users-output.png` |
-| GPOs linked | `screenshots/06-gpmc-links.png` |
-| `gpresult /r` on client | `screenshots/08-gpresult.png` |
-| USB blocked | `screenshots/09-usb-denied.png` |
-| Packet Tracer topology | `screenshots/20-pt-topology.png` |
-| VPN up (`show crypto ipsec sa`) | `screenshots/24-crypto-ipsec-sa.png` |
+| ![DHCP](screenshots/05-dhcp-leases.png) | ![DNS](screenshots/05-dns-zones.png) |
+
+**Policies applied on the domain-joined Windows 10 client (logged on as an Ops user)**
+| `gpresult` for the user | Corporate wallpaper (GPO) |
+|---|---|
+| ![gpresult](screenshots/08-gpresult-user.png) | ![Wallpaper](screenshots/09-client-desktop-wallpaper.png) |
+
+| Mapped drives P: and S: | Only the Ops folder is visible | Control Panel blocked for Ops |
+|---|---|---|
+| ![Drives](screenshots/10-mapped-drives.png) | ![ABE](screenshots/11-access-based-enumeration.png) | ![Restriction](screenshots/12-control-panel-blocked.png) |
+
+**Active Directory audit report**
+![AD report](screenshots/13-ad-report.png)
+
+## Automated build on Hyper-V
+
+The whole Windows lab can be rebuilt without clicking through installers:
+
+```powershell
+cd hyperv
+# Creates the private 'LabNet' switch, builds an answer-file ISO and installs Windows unattended
+.\New-LabVM.ps1 -VMName DC01      -IsoPath <Server2022_Eval.iso> -MemoryGB 3
+.\New-LabVM.ps1 -VMName WS-OPS-01 -IsoPath <Win10Ent_Eval.iso>   -MemoryGB 2.5
+
+# Run the lab scripts inside the VMs over PowerShell Direct (no network needed)
+. .\LabHelpers.ps1
+Copy-LabRepoToVM -VMName DC01 -Credential (Get-LabCredential 'Administrator')
+Invoke-LabScript -VMName DC01 -Credential (Get-LabCredential 'Administrator') -Script scripts\01-Set-ServerBasics.ps1
+
+# Capture evidence
+.\Save-VMScreenshot.ps1 -VMName WS-OPS-01 -Path ..\screenshots\client.png
+.\Save-ConsoleScreenshot.ps1 -VMName DC01 -Console dsa.msc -TreePath itlab.local,ITLab,Departments,Ops -Path ..\screenshots\aduc.png
+```
+
+Lessons learned while building it:
+- **Dynamic Memory starved the guests** (they shrank to 1 GB and stopped responding during role installs and first logon). Static memory fixed it.
+- **MMC consoles need an elevated, interactive session**, and Task Scheduler closes everything a task started when the task ends. The screenshot helper keeps the task alive until the capture is done.
+- The Windows 10 evaluation ISO from Microsoft is a 2022 build, so it shows *"Windows License is expired"*. This doesn't affect domain join or Group Policy.
 
 ## Tools
 
