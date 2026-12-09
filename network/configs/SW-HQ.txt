@@ -1,0 +1,105 @@
+! =====================================================================
+! SW-HQ  -  Head Office access switch (Cisco 2960-24TT)
+!   Fa0/1  - Fa0/8   VLAN 10 Ops
+!   Fa0/9  - Fa0/16  VLAN 20 HR
+!   Fa0/17 - Fa0/22  VLAN 30 IT
+!   Fa0/23 - Fa0/24  unused (shut down, parked in VLAN 999)
+!   Gi0/1            trunk to R-HQ G0/0
+!   VLAN 99          management (SVI 10.10.99.2)
+! =====================================================================
+
+enable
+configure terminal
+
+hostname SW-HQ
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd #Authorized access only - SW-HQ#
+
+! ---- VLANs ----
+vlan 10
+ name OPS
+vlan 20
+ name HR
+vlan 30
+ name IT
+vlan 99
+ name MGMT
+vlan 999
+ name UNUSED
+ exit
+
+! ---- Access ports (with port security + PortFast/BPDU Guard) ----
+interface range FastEthernet0/1 - 8
+ description Ops users
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/9 - 16
+ description HR users
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/17 - 22
+ description IT users
+ switchport mode access
+ switchport access vlan 30
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ exit
+interface range FastEthernet0/23 - 24
+ description UNUSED
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+ exit
+
+! ---- Trunk to router ----
+interface GigabitEthernet0/1
+ description Trunk to R-HQ
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,99
+ no shutdown
+ exit
+
+! ---- Management ----
+interface Vlan99
+ ip address 10.10.99.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 10.10.99.1
+
+ip domain-name itlab.local
+username admin privilege 15 secret Admin@123
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+
+end
+copy running-config startup-config
+
+! ---- Verify ----
+! show vlan brief
+! show interfaces trunk
+! show port-security
+! show mac address-table
