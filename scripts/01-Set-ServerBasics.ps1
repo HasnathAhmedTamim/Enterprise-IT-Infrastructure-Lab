@@ -47,7 +47,13 @@ Set-DnsClientServerAddress -InterfaceIndex $adapter.ifIndex -ServerAddresses $Dn
 Write-Host "==> Setting time zone to '$TimeZone'" -ForegroundColor Cyan
 Set-TimeZone -Id $TimeZone
 
-Get-NetIPConfiguration -InterfaceIndex $adapter.ifIndex | Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway, DNSServer
+$ipc = Get-NetIPConfiguration -InterfaceIndex $adapter.ifIndex
+[pscustomobject]@{
+    Interface = $ipc.InterfaceAlias
+    IPv4      = ($ipc.IPv4Address.IPAddress -join ', ')
+    Gateway   = ($ipc.IPv4DefaultGateway.NextHop -join ', ')
+    DNS       = (($ipc.DNSServer | Where-Object AddressFamily -eq 2).ServerAddresses -join ', ')
+} | Format-List
 
 if ($env:COMPUTERNAME -ne $ComputerName) {
     Write-Host "==> Renaming computer to '$ComputerName' and restarting..." -ForegroundColor Yellow
