@@ -51,6 +51,8 @@ function Invoke-LabScript {
     Invoke-Command -VMName $VMName -Credential $Credential -ArgumentList $LabRoot, $Script, $Arguments, $EvidenceName -ScriptBlock {
         param($root, $script, $argsTable, $evName)
         $ErrorActionPreference = 'Stop'
+        # Windows 10/11 block scripts by default; allow them for this session only
+        Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
         $evDir = Join-Path $root 'evidence'
         New-Item -ItemType Directory -Force $evDir | Out-Null
         Set-Location (Split-Path (Join-Path $root $script))
