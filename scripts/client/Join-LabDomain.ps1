@@ -27,8 +27,14 @@ param(
 $ErrorActionPreference = 'Stop'
 
 Write-Host "==> Current IP configuration" -ForegroundColor Cyan
-Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway -or $_.IPv4Address } |
-    Format-List InterfaceAlias, IPv4Address, IPv4DefaultGateway, DNSServer
+Get-NetIPConfiguration | Where-Object { $_.IPv4Address } | ForEach-Object {
+    [pscustomobject]@{
+        Interface = $_.InterfaceAlias
+        IPv4      = ($_.IPv4Address.IPAddress -join ', ')
+        Gateway   = ($_.IPv4DefaultGateway.NextHop -join ', ')
+        DNS       = (($_.DNSServer | Where-Object AddressFamily -eq 2).ServerAddresses -join ', ')
+    }
+} | Format-List
 
 Write-Host "==> Pre-flight checks" -ForegroundColor Cyan
 if (-not (Test-Connection -ComputerName $DcIP -Count 2 -Quiet)) {
