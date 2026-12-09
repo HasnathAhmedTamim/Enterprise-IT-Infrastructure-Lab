@@ -6,14 +6,14 @@
     - Creates the Private virtual switch 'LabNet' (isolated lab LAN) if missing
     - Packs hyperv\unattend\<VMName>\autounattend.xml into a small ISO
       (Windows Setup automatically reads autounattend.xml from any CD drive)
-    - Creates a Generation 1 VM with a dynamic VHDX, dynamic memory, 2 vCPUs
+    - Creates a Generation 1 VM with a dynamic VHDX, fixed memory, 2 vCPUs
     - Attaches the Windows ISO + the answer ISO and starts the VM
 
     Run on the Hyper-V host as a member of 'Hyper-V Administrators'.
 
 .EXAMPLE
     .\New-LabVM.ps1 -VMName DC01      -IsoPath D:\lab-vms\iso\Server2022_Eval.iso
-    .\New-LabVM.ps1 -VMName WS-OPS-01 -IsoPath D:\lab-vms\iso\Win10Ent_Eval.iso -MaxMemoryGB 3
+    .\New-LabVM.ps1 -VMName WS-OPS-01 -IsoPath D:\lab-vms\iso\Win10Ent_Eval.iso -MemoryGB 2.5
 #>
 [CmdletBinding()]
 param(
@@ -22,8 +22,7 @@ param(
     [string]$VMRoot       = 'D:\asit\lab-vms',
     [string]$SwitchName   = 'LabNet',
     [int]   $DiskGB       = 60,
-    [int]   $StartupMemoryGB = 2,
-    [int]   $MaxMemoryGB  = 4,
+    [double]$MemoryGB     = 3,
     [int]   $CpuCount     = 2
 )
 
@@ -90,9 +89,11 @@ $vhd = Join-Path $vmDir "$VMName.vhdx"
 New-VHD -Path $vhd -SizeBytes ([int64]$DiskGB * 1GB) -Dynamic | Out-Null
 
 New-VM -Name $VMName -Generation 1 -Path $VMRoot -VHDPath $vhd `
-       -MemoryStartupBytes ([int64]$StartupMemoryGB * 1GB) -SwitchName $SwitchName | Out-Null
-Set-VM -Name $VMName -ProcessorCount $CpuCount -DynamicMemory `
-       -MemoryMinimumBytes 1GB -MemoryMaximumBytes ([int64]$MaxMemoryGB * 1GB) `
+       -MemoryStartupBytes ([int64]($MemoryGB * 1GB)) -SwitchName $SwitchName | Out-Null
+# Static memory: with Dynamic Memory the guests were squeezed down to 1 GB and became
+# unresponsive during role installs and first logon, so give each VM a fixed amount.
+Set-VM -Name $VMName -ProcessorCount $CpuCount -StaticMemory `
+       -MemoryStartupBytes ([int64]($MemoryGB * 1GB)) `
        -AutomaticCheckpointsEnabled $false -CheckpointType Production
 
 # Gen 1 already has one DVD drive at IDE 1:0 - use it for Windows, add a second for the answer file
