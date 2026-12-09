@@ -20,7 +20,8 @@
 param(
     [string]$RootOU    = 'ITLab',
     [int]   $StaleDays = 30,
-    [string]$OutDir    = (Join-Path $PSScriptRoot '..\reports')
+    [string]$OutDir    = (Join-Path $PSScriptRoot '..\reports'),
+    [switch]$NoOpen
 )
 
 $ErrorActionPreference = 'Stop'
@@ -91,4 +92,5 @@ $outFile = Join-Path $OutDir ("ad-report-{0:yyyyMMdd-HHmmss}.html" -f (Get-Date)
 ConvertTo-Html -Head $css -Body $body -Title 'AD Report' | Set-Content -Path $outFile -Encoding UTF8
 
 Write-Host "==> Report saved: $outFile" -ForegroundColor Green
-Invoke-Item $outFile
+# Only open a browser when someone is at the console (not in a remote/automated session)
+if (-not $NoOpen -and -not $PSSenderInfo) { Invoke-Item $outFile }
