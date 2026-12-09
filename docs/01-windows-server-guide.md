@@ -94,7 +94,13 @@ Use an initial password like `Welcome@2026!` (it must meet the password policy).
 .\07-Configure-GPOs.ps1
 ```
 
-Then do these **two GUI steps** in **Group Policy Management** (`gpmc.msc`):
+Then set the domain password policy and the drive maps. These two have no built-in PowerShell cmdlet. **Either** run the script, which writes the same SYSVOL files the editor would:
+
+```powershell
+.\07b-Configure-PasswordPolicyAndDriveMaps.ps1
+```
+
+**or** do these **two GUI steps** in **Group Policy Management** (`gpmc.msc`). Doing them once by hand is worth it, because interviewers ask how:
 
 **a) Domain password policy** — right-click **Default Domain Policy** → Edit →
 `Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies`
@@ -169,8 +175,11 @@ net use
 ```powershell
 .\08-Disable-OffboardedUser.ps1 -SamAccountName farhan.ahmed -Ticket INC-1042
 .\09-Get-ADReport.ps1
+.\10-Get-GpoSummary.ps1
 ```
-📸 Screenshot: the clearance record in `logs\`, the user inside `Disabled Users`, and the HTML report.
+📸 Screenshot: the clearance record in `logs\`, the user inside `Disabled Users`, the AD report and the GPO summary.
+
+> **Prefer Hyper-V?** Everything above can also be run unattended from the host. See "Automated build on Hyper-V" in the README and the scripts in `hyperv/`.
 
 ## 9. Troubleshooting
 
