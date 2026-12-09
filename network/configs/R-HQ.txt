@@ -1,0 +1,140 @@
+! =====================================================================
+! R-HQ  -  Head Office router (Cisco 2911)
+!   G0/0      -> SW-HQ  (802.1Q trunk, router-on-a-stick)
+!   G0/1      -> ISP    (WAN 203.0.113.1/30)
+!   Features  : inter-VLAN routing, DHCP, NAT/PAT, site-to-site IPsec VPN, SSH
+! =====================================================================
+!
+! ---- STEP 0 (one time): enable the security license, then reload ----
+! enable
+! configure terminal
+! license boot module c2900 technology-package securityk9
+!   (type "yes" to accept)
+! end
+! copy running-config startup-config
+! reload
+! After reboot, verify with:  show version   (securityk9 = Permanent/Evaluation, active)
+! ---------------------------------------------------------------------
+
+enable
+configure terminal
+
+hostname R-HQ
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd #Authorized access only - ITLab Corporation HQ#
+
+! ---- SSH management ----
+ip domain-name itlab.local
+username admin privilege 15 secret Admin@123
+crypto key generate rsa general-keys modulus 1024
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+ exit
+line console 0
+ password Console@123
+ login
+ exit
+
+! ---- LAN: router-on-a-stick sub-interfaces (one per VLAN) ----
+interface GigabitEthernet0/0
+ description Trunk to SW-HQ
+ no shutdown
+ exit
+interface GigabitEthernet0/0.10
+ description VLAN 10 - Ops
+ encapsulation dot1Q 10
+ ip address 10.10.10.1 255.255.255.0
+ ip nat inside
+ exit
+interface GigabitEthernet0/0.20
+ description VLAN 20 - HR
+ encapsulation dot1Q 20
+ ip address 10.10.20.1 255.255.255.0
+ ip nat inside
+ exit
+interface GigabitEthernet0/0.30
+ description VLAN 30 - IT
+ encapsulation dot1Q 30
+ ip address 10.10.30.1 255.255.255.0
+ ip nat inside
+ exit
+interface GigabitEthernet0/0.99
+ description VLAN 99 - Management
+ encapsulation dot1Q 99
+ ip address 10.10.99.1 255.255.255.0
+ exit
+
+! ---- WAN ----
+interface GigabitEthernet0/1
+ description WAN to ISP
+ ip address 203.0.113.1 255.255.255.252
+ ip nat outside
+ no shutdown
+ exit
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+
+! ---- DHCP pools (one per VLAN; first 10 addresses reserved for static devices) ----
+ip dhcp excluded-address 10.10.10.1 10.10.10.10
+ip dhcp excluded-address 10.10.20.1 10.10.20.10
+ip dhcp excluded-address 10.10.30.1 10.10.30.10
+ip dhcp pool VLAN10-OPS
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 8.8.8.8
+ exit
+ip dhcp pool VLAN20-HR
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 8.8.8.8
+ exit
+ip dhcp pool VLAN30-IT
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ dns-server 8.8.8.8
+ exit
+
+! ---- NAT/PAT for internet access ----
+! Traffic to the branch is DENIED here so it is NOT translated and goes through the VPN instead
+access-list 120 deny   ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+access-list 120 permit ip 10.10.0.0 0.0.255.255 any
+ip nat inside source list 120 interface GigabitEthernet0/1 overload
+
+! ---- Site-to-site IPsec VPN to Branch ----
+! "Interesting traffic" = HQ LANs <-> Branch LANs
+access-list 110 permit ip 10.10.0.0 0.0.255.255 10.20.0.0 0.0.255.255
+
+! Phase 1 (IKE / ISAKMP)
+crypto isakmp policy 10
+ encr aes 256
+ hash sha
+ authentication pre-share
+ group 5
+ lifetime 86400
+ exit
+crypto isakmp key VPN@ITLab2026 address 198.51.100.1
+
+! Phase 2 (IPsec)
+crypto ipsec transform-set HQ-BR-SET esp-aes esp-sha-hmac
+crypto map HQ-BR-MAP 10 ipsec-isakmp
+ description VPN to Branch office
+ set peer 198.51.100.1
+ set transform-set HQ-BR-SET
+ match address 110
+ exit
+interface GigabitEthernet0/1
+ crypto map HQ-BR-MAP
+ exit
+
+end
+copy running-config startup-config
+
+! ---- Verify ----
+! show ip interface brief
+! show ip dhcp binding
+! show ip nat translations
+! show crypto isakmp sa          (state QM_IDLE = tunnel up)
+! show crypto ipsec sa           (#pkts encaps / decaps increasing)

@@ -1,0 +1,35 @@
+! =====================================================================
+! R-ISP  -  Simulated Internet Service Provider (Cisco 2911)
+!   G0/0      -> R-HQ      203.0.113.2/30
+!   G0/1      -> R-BRANCH  198.51.100.2/30
+!   Loopback0 -> 8.8.8.8   (pretend "internet" host to test NAT)
+!
+! The ISP has NO routes to the private 10.x networks. That is the point:
+! the only way HQ and Branch LANs can talk is through the IPsec tunnel,
+! and the only way they reach 8.8.8.8 is through NAT.
+! =====================================================================
+
+enable
+configure terminal
+
+hostname R-ISP
+no ip domain-lookup
+enable secret Cisco@123
+
+interface GigabitEthernet0/0
+ description Customer - ITLab HQ
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+ exit
+interface GigabitEthernet0/1
+ description Customer - ITLab Branch
+ ip address 198.51.100.2 255.255.255.252
+ no shutdown
+ exit
+interface Loopback0
+ description Simulated internet host
+ ip address 8.8.8.8 255.255.255.255
+ exit
+
+end
+copy running-config startup-config
