@@ -1,23 +1,20 @@
 # Screenshot checklist
 
-Save each image here with these names (PNG). Seeing proof is what makes the project believable to an interviewer.
+## Windows Server / client — captured from the Hyper-V lab
+- [x] `03-aduc-ou-tree.png` — ADUC with ITLab > Departments > Ops and its users
+- [x] `05-dhcp-leases.png` — DHCP address lease for WS-OPS-01
+- [x] `05-dns-zones.png` — DNS forward zone with the client's dynamic A record
+- [x] `06-gpo-summary.png` — GPO links, password policies, drive maps, registry settings
+- [x] `08-gpresult-user.png` — `gpresult /r` for an Ops user on the client
+- [x] `09-client-desktop-wallpaper.png` — corporate wallpaper applied by GPO
+- [x] `10-mapped-drives.png` — `P:` and `S:` mapped by Group Policy Preferences
+- [x] `11-access-based-enumeration.png` — Ops user only sees the Ops department folder
+- [x] `12-control-panel-blocked.png` — Control Panel blocked for Ops users
+- [x] `13-ad-report.png` — HTML Active Directory audit report
 
-## Windows Server
-- [ ] `01-virtualbox-vms.png` — both VMs + Internal Network `LabNet`
-- [ ] `02-server-manager-domain.png` — DC01 in domain `itlab.local`
-- [ ] `03-aduc-ou-tree.png` — ADUC with ITLab OU tree expanded, users visible
-- [ ] `04-bulk-users-output.png` — output table of `06-New-BulkUsers.ps1` (shows `rahim.uddin2`)
-- [ ] `05-dns-dhcp.png` — DNS Manager zones + DHCP scope/options
-- [ ] `06-gpmc-links.png` — GPMC with GPOs linked to OUs
-- [ ] `07-drive-maps-targeting.png` — Drive Maps with item-level targeting
-- [ ] `08-gpresult.png` — `gpresult /r` on the client
-- [ ] `09-usb-denied.png` — USB access denied message
-- [ ] `10-wallpaper-drives.png` — client desktop with wallpaper + `P:` / `S:` drives
-- [ ] `11-dhcp-leases.png` — DHCP Address Leases showing the client
-- [ ] `12-offboarding.png` — user in `Disabled Users` + clearance record
-- [ ] `13-ad-report.png` — HTML audit report
+USB blocking can't be shown with a real USB stick in Hyper-V. The proof is in [`../evidence/client-computer-policies.txt`](../evidence/client-computer-policies.txt): the policy is applied and `Deny_All = 1`.
 
-## Packet Tracer
+## Packet Tracer — to do
 - [ ] `20-pt-topology.png` — full topology with labels
 - [ ] `21-show-vlan-trunk.png` — `show vlan brief` + `show interfaces trunk`
 - [ ] `22-intervlan-ping.png` — ping between VLANs
@@ -25,5 +22,3 @@ Save each image here with these names (PNG). Seeing proof is what makes the proj
 - [ ] `24-crypto-ipsec-sa.png` — `show crypto ipsec sa` with encaps/decaps counters
 - [ ] `25-vpn-ping.png` — HQ PC → Branch PC ping succeeding
 - [ ] `26-esp-simulation.png` — Simulation mode showing the ESP-encrypted packet
-
-> Tip: crop to the relevant window, and make sure no real personal info is visible.
