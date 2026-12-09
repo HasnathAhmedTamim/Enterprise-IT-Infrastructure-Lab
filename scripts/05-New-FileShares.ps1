@@ -22,7 +22,9 @@
 [CmdletBinding()]
 param(
     [string]  $ShareRoot   = 'C:\Shares',
-    [string[]]$Departments = @('Ops', 'HR', 'IT')
+    [string[]]$Departments = @('Ops', 'HR', 'IT'),
+    # Recreate the wallpaper image even if it already exists
+    [switch]$RegenerateWallpaper
 )
 
 $ErrorActionPreference = 'Stop'
@@ -92,7 +94,7 @@ New-ShareIfMissing -Name 'Wallpaper$'  -Path (Join-Path $ShareRoot 'Wallpaper') 
 
 Write-Host "==> Generating a corporate wallpaper image" -ForegroundColor Cyan
 $wallpaper = Join-Path $ShareRoot 'Wallpaper\corp-wallpaper.jpg'
-if (-not (Test-Path $wallpaper)) {
+if ($RegenerateWallpaper -or -not (Test-Path $wallpaper)) {
     Add-Type -AssemblyName System.Drawing
     $bmp = New-Object System.Drawing.Bitmap 1920, 1080
     $g   = [System.Drawing.Graphics]::FromImage($bmp)
@@ -103,8 +105,13 @@ if (-not (Test-Path $wallpaper)) {
     $titleFont = New-Object System.Drawing.Font 'Segoe UI', 64, ([System.Drawing.FontStyle]::Bold)
     $subFont   = New-Object System.Drawing.Font 'Segoe UI', 28
     $white     = [System.Drawing.Brushes]::White
-    $g.DrawString('ITLAB CORPORATION', $titleFont, $white, 120, 760)
-    $g.DrawString('This device is managed by IT. Report issues to the IT Helpdesk.', $subFont, $white, 125, 880)
+    # Centre the text horizontally: the "Fill" wallpaper style crops the sides on 4:3 / 16:10 screens
+    $title = 'ITLAB CORPORATION'
+    $sub   = 'This device is managed by IT. Report issues to the IT Helpdesk.'
+    $tw = $g.MeasureString($title, $titleFont).Width
+    $sw = $g.MeasureString($sub, $subFont).Width
+    $g.DrawString($title, $titleFont, $white, [float]((1920 - $tw) / 2), [float]760)
+    $g.DrawString($sub,   $subFont,   $white, [float]((1920 - $sw) / 2), [float]880)
     $bmp.Save($wallpaper, [System.Drawing.Imaging.ImageFormat]::Jpeg)
     $g.Dispose(); $bmp.Dispose()
     Write-Host "    created: $wallpaper" -ForegroundColor Green
