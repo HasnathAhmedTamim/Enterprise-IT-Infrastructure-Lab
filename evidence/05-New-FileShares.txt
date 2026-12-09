@@ -1,0 +1,56 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210033325
+Username: ITLAB\Administrator
+RunAs User: ITLAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 3620
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> Creating folders
+==> Creating folders
+==> Setting NTFS permissions
+==> Setting NTFS permissions
+    C:\Shares\Departments\Ops -> ITLAB\SG-Ops-Users (Modify)
+    C:\Shares\Departments\Ops -> ITLAB\SG-Ops-Users (Modify)
+    C:\Shares\Departments\HR -> ITLAB\SG-HR-Users (Modify)
+    C:\Shares\Departments\HR -> ITLAB\SG-HR-Users (Modify)
+    C:\Shares\Departments\IT -> ITLAB\SG-IT-Users (Modify)
+    C:\Shares\Departments\IT -> ITLAB\SG-IT-Users (Modify)
+==> Creating SMB shares
+==> Creating SMB shares
+    created: \\DC01\Departments
+    created: \\DC01\Departments
+    created: \\DC01\Public
+    created: \\DC01\Public
+    created: \\DC01\Wallpaper$
+    created: \\DC01\Wallpaper$
+==> Generating a corporate wallpaper image
+==> Generating a corporate wallpaper image
+    created: C:\Shares\Wallpaper\corp-wallpaper.jpg
+    created: C:\Shares\Wallpaper\corp-wallpaper.jpg
+
+==> Done.
+
+==> Done.
+
+Name        Path                  FolderEnumerationMode
+----        ----                  ---------------------
+Departments C:\Shares\Departments           AccessBased
+Public      C:\Shares\Public                AccessBased
+Wallpaper$  C:\Shares\Wallpaper             AccessBased
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261210033330
+**********************

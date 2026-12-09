@@ -1,0 +1,67 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210033040
+Username: ITLAB\Administrator
+RunAs User: ITLAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 2576
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> DNS: pointing DC at its own IP (192.168.10.10)
+==> DNS: pointing DC at its own IP (192.168.10.10)
+==> DNS: creating reverse lookup zone for 192.168.10.0/24
+==> DNS: creating reverse lookup zone for 192.168.10.0/24
+==> DNS: setting forwarder 8.8.8.8
+==> DNS: setting forwarder 8.8.8.8
+==> DHCP: installing role
+==> DHCP: installing role
+Waiting for service 'DHCP Server (DHCPServer)' to start...
+Waiting for service 'DHCP Server (DHCPServer)' to start...
+==> DHCP: authorizing server in Active Directory
+==> DHCP: authorizing server in Active Directory
+==> DHCP: creating scope 192.168.10.100 - 192.168.10.200
+==> DHCP: creating scope 192.168.10.100 - 192.168.10.200
+
+==> Done. Summary:
+
+==> Done. Summary:
+
+ScopeId      Name             StartRange     EndRange       State
+-------      ----             ----------     --------       -----
+192.168.10.0 LabNet - Clients 192.168.10.100 192.168.10.200 Active
+
+
+
+OptionId Name            Value
+-------- ----            -----
+      51 Lease           {691200}
+      15 DNS Domain Name {itlab.local}
+       3 Router          {192.168.10.1}
+       6 DNS Servers     {192.168.10.10}
+      81                 {21}
+
+
+
+ZoneName                ZoneType IsReverseLookupZone IsDsIntegrated
+--------                -------- ------------------- --------------
+_msdcs.itlab.local      Primary                False           True
+0.in-addr.arpa          Primary                 True          False
+10.168.192.in-addr.arpa Primary                 True           True
+127.in-addr.arpa        Primary                 True          False
+255.in-addr.arpa        Primary                 True          False
+itlab.local             Primary                False           True
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261210033314
+**********************

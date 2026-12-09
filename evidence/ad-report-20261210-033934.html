@@ -1,0 +1,26 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<style>
+ body { font-family: Segoe UI, Arial, sans-serif; margin: 32px; color: #1f2937; }
+ h1 { color: #0a2350; margin-bottom: 4px; }
+ h2 { color: #0a5a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 4px; margin-top: 32px; }
+ table { border-collapse: collapse; width: 100%; font-size: 14px; }
+ th { background: #0a2350; color: #fff; text-align: left; padding: 6px 10px; }
+ td { border-bottom: 1px solid #e5e7eb; padding: 6px 10px; }
+ tr:nth-child(even) td { background: #f9fafb; }
+ .meta { color: #6b7280; }
+</style>
+</head><body>
+<h1>Active Directory Report - itlab.local</h1>
+<p class='meta'>Generated 2026-12-10 03:39 on DC01 | Total users: 12 | Computers: 2</p>
+<h2>Active users by department</h2><table> <colgroup><col/><col/></colgroup> <tr><th>Department</th><th>Active users</th></tr> <tr><td>Ops</td><td>4</td></tr> <tr><td>HR</td><td>4</td></tr> <tr><td>IT</td><td>3</td></tr> </table>
+<h2>Security groups</h2><table> <colgroup><col/><col/><col/></colgroup> <tr><th>Group</th><th>Members</th><th>Names</th></tr> <tr><td>SG-All-Staff</td><td>3</td><td>SG-Ops-Users, SG-HR-Users, SG-IT-Users</td></tr> <tr><td>SG-HR-Users</td><td>4</td><td>Tanvir Rahman, Mitu Akter, Arif Chowdhury, Rahim Uddin</td></tr> <tr><td>SG-IT-Admins</td><td>3</td><td>Imran Kabir, Rafiq Hasan, Sumaiya Khan</td></tr> <tr><td>SG-IT-Users</td><td>3</td><td>Imran Kabir, Rafiq Hasan, Sumaiya Khan</td></tr> <tr><td>SG-Ops-Users</td><td>4</td><td>Rahim Uddin, Karim Hossain, Nusrat Jahan, Sadia Islam</td></tr> </table>
+<h2>Disabled accounts</h2><table> <colgroup><col/><col/><col/><col/></colgroup> <tr><th>Name</th><th>SamAccountName</th><th>Department</th><th>DistinguishedName</th></tr> <tr><td>Farhan Ahmed</td><td>farhan.ahmed</td><td>Ops</td><td>CN=Farhan Ahmed,OU=Disabled Users,OU=ITLab,DC=itlab,DC=local</td></tr> </table>
+<h2>Locked-out accounts</h2><p class='meta'>None</p>
+<h2>Stale accounts (no logon in 30+ days)</h2><table> <colgroup><col/><col/><col/><col/></colgroup> <tr><th>Name</th><th>SamAccountName</th><th>Department</th><th>LastLogon</th></tr> <tr><td>Rahim Uddin</td><td>rahim.uddin</td><td>Ops</td><td>Never</td></tr> <tr><td>Karim Hossain</td><td>karim.hossain</td><td>Ops</td><td>Never</td></tr> <tr><td>Nusrat Jahan</td><td>nusrat.jahan</td><td>Ops</td><td>Never</td></tr> <tr><td>Sadia Islam</td><td>sadia.islam</td><td>Ops</td><td>Never</td></tr> <tr><td>Tanvir Rahman</td><td>tanvir.rahman</td><td>HR</td><td>Never</td></tr> <tr><td>Mitu Akter</td><td>mitu.akter</td><td>HR</td><td>Never</td></tr> <tr><td>Arif Chowdhury</td><td>arif.chowdhury</td><td>HR</td><td>Never</td></tr> <tr><td>Imran Kabir</td><td>imran.kabir</td><td>IT</td><td>Never</td></tr> <tr><td>Rafiq Hasan</td><td>rafiq.hasan</td><td>IT</td><td>Never</td></tr> <tr><td>Sumaiya Khan</td><td>sumaiya.khan</td><td>IT</td><td>Never</td></tr> <tr><td>Rahim Uddin</td><td>rahim.uddin2</td><td>HR</td><td>Never</td></tr> </table>
+<h2>Computers</h2><table> <colgroup><col/><col/><col/><col/><col/></colgroup> <tr><th>Name</th><th>OperatingSystem</th><th>IPv4Address</th><th>LastLogonDate</th><th>DistinguishedName</th></tr> <tr><td>DC01</td><td>Windows Server 2022 Standard Evaluation</td><td>192.168.10.10</td><td>12/10/2026 3:27:35 AM</td><td>CN=DC01,OU=Domain Controllers,DC=itlab,DC=local</td></tr> <tr><td>WS-OPS-01</td><td>Windows 10 Enterprise Evaluation</td><td>192.168.10.100</td><td>12/10/2026 3:36:07 AM</td><td>CN=WS-OPS-01,OU=Workstations,OU=ITLab,DC=itlab,DC=local</td></tr> </table>
+<h2>Group Policy Objects</h2><table> <colgroup><col/><col/><col/><col/></colgroup> <tr><th>DisplayName</th><th>GpoStatus</th><th>CreationTime</th><th>ModificationTime</th></tr> <tr><td>COMP - Block USB Storage</td><td>AllSettingsEnabled</td><td>12/10/2026 3:33:40 AM</td><td>12/10/2026 3:33:42 AM</td></tr> <tr><td>COMP - Screen Lock 10 min</td><td>AllSettingsEnabled</td><td>12/10/2026 3:33:43 AM</td><td>12/10/2026 3:33:44 AM</td></tr> <tr><td>Default Domain Controllers Policy</td><td>AllSettingsEnabled</td><td>12/10/2026 3:24:06 AM</td><td>12/10/2026 3:24:06 AM</td></tr> <tr><td>Default Domain Policy</td><td>AllSettingsEnabled</td><td>12/10/2026 3:24:06 AM</td><td>12/10/2026 3:34:56 AM</td></tr> <tr><td>USR - Corporate Wallpaper</td><td>AllSettingsEnabled</td><td>12/10/2026 3:33:45 AM</td><td>12/10/2026 3:33:46 AM</td></tr> <tr><td>USR - Drive Mappings</td><td>AllSettingsEnabled</td><td>12/10/2026 3:33:47 AM</td><td>12/10/2026 3:34:56 AM</td></tr> <tr><td>USR - Ops Restrictions</td><td>AllSettingsEnabled</td><td>12/10/2026 3:33:48 AM</td><td>12/10/2026 3:33:48 AM</td></tr> </table>
+<table>
+</table>
+</body></html>

@@ -1,0 +1,66 @@
+﻿=== gpresult /r /scope:computer ===
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?10/?2026 at 3:51:42 AM
+
+
+
+RSOP data for  on WS-OPS-01 : Logging Mode
+-------------------------------------------
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.19045
+Site Name:                   Default-First-Site-Name
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    CN=WS-OPS-01,OU=Workstations,OU=ITLab,DC=itlab,DC=local
+    Last time Group Policy was applied: 12/10/2026 at 3:44:16 AM
+    Group Policy was applied from:      DC01.itlab.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        ITLAB
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        COMP - Block USB Storage
+        COMP - Screen Lock 10 min
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        WS-OPS-01$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        
+
+=== USB storage block (from COMP - Block USB Storage) ===
+
+HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\RemovableStorageDevices
+    Deny_All    REG_DWORD    0x1
+
+
+=== Screen lock (from COMP - Screen Lock 10 min) ===
+
+HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\Policies\System
+    InactivityTimeoutSecs    REG_DWORD    0x258
+
+

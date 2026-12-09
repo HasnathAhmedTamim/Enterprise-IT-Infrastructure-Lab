@@ -1,0 +1,21 @@
+﻿TECHNICAL CLEARANCE RECORD
+--------------------------
+Date           : 2026-12-10
+Ticket         : INC-1042
+Performed by   : ITLAB\Administrator
+User           : Farhan Ahmed (farhan.ahmed)
+Department     : Ops
+Title          : Operations Associate
+
+Actions
+[x] Account disabled
+[x] Password reset to random value
+[x] Removed from groups: SG-Ops-Users
+[x] Moved to: OU=Disabled Users,OU=ITLab,DC=itlab,DC=local
+
+Manual checklist (IT)
+[ ] Laptop / charger / accessories returned and recorded in asset register
+[ ] Mailbox converted to shared or forwarded to manager
+[ ] VPN / remote access revoked
+[ ] Third-party SaaS accounts removed
+[ ] HR notified - clearance complete

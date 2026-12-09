@@ -1,0 +1,26 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210033910
+Username: ITLAB\Administrator
+RunAs User: ITLAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 3616
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> Offboarding Farhan Ahmed (farhan.ahmed) - Ops, Operations Associate
+==> Offboarding Farhan Ahmed (farhan.ahmed) - Ops, Operations Associate
+==> Done. Clearance record: C:\Lab\enterprise-it-lab\scripts\..\logs\offboarding-farhan.ahmed-20261210-033914.txt
+==> Done. Clearance record: C:\Lab\enterprise-it-lab\scripts\..\logs\offboarding-farhan.ahmed-20261210-033914.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261210033914
+**********************

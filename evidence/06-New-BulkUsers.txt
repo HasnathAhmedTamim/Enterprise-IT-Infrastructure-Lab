@@ -1,0 +1,69 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210033332
+Username: ITLAB\Administrator
+RunAs User: ITLAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 4248
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> Processing 12 users from ..\data\users.csv
+==> Processing 12 users from ..\data\users.csv
+    [OK]   rahim.uddin          -> SG-Ops-Users
+    [OK]   rahim.uddin          -> SG-Ops-Users
+    [OK]   karim.hossain        -> SG-Ops-Users
+    [OK]   karim.hossain        -> SG-Ops-Users
+    [OK]   nusrat.jahan         -> SG-Ops-Users
+    [OK]   nusrat.jahan         -> SG-Ops-Users
+    [OK]   farhan.ahmed         -> SG-Ops-Users
+    [OK]   farhan.ahmed         -> SG-Ops-Users
+    [OK]   sadia.islam          -> SG-Ops-Users
+    [OK]   sadia.islam          -> SG-Ops-Users
+    [OK]   tanvir.rahman        -> SG-HR-Users
+    [OK]   tanvir.rahman        -> SG-HR-Users
+    [OK]   mitu.akter           -> SG-HR-Users
+    [OK]   mitu.akter           -> SG-HR-Users
+    [OK]   arif.chowdhury       -> SG-HR-Users
+    [OK]   arif.chowdhury       -> SG-HR-Users
+    [OK]   imran.kabir          -> SG-IT-Users
+    [OK]   imran.kabir          -> SG-IT-Users
+    [OK]   rafiq.hasan          -> SG-IT-Users
+    [OK]   rafiq.hasan          -> SG-IT-Users
+    [OK]   sumaiya.khan         -> SG-IT-Users
+    [OK]   sumaiya.khan         -> SG-IT-Users
+    [OK]   rahim.uddin2         -> SG-HR-Users
+    [OK]   rahim.uddin2         -> SG-HR-Users
+
+==> Done. Created: 12  Failed: 0  Log: C:\Lab\enterprise-it-lab\scripts\..\logs\onboarding-20261210-033333.csv
+
+==> Done. Created: 12  Failed: 0  Log: C:\Lab\enterprise-it-lab\scripts\..\logs\onboarding-20261210-033333.csv
+
+SamAccountName Department Group        Status
+-------------- ---------- -----        ------
+rahim.uddin    Ops        SG-Ops-Users Created
+karim.hossain  Ops        SG-Ops-Users Created
+nusrat.jahan   Ops        SG-Ops-Users Created
+farhan.ahmed   Ops        SG-Ops-Users Created
+sadia.islam    Ops        SG-Ops-Users Created
+tanvir.rahman  HR         SG-HR-Users  Created
+mitu.akter     HR         SG-HR-Users  Created
+arif.chowdhury HR         SG-HR-Users  Created
+imran.kabir    IT         SG-IT-Users  Created
+rafiq.hasan    IT         SG-IT-Users  Created
+sumaiya.khan   IT         SG-IT-Users  Created
+rahim.uddin2   HR         SG-HR-Users  Created
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261210033335
+**********************

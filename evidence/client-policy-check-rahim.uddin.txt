@@ -1,0 +1,68 @@
+=== whoami ===
+itlab\rahim.uddin
+
+=== Mapped drives ===
+New connections will be remembered.
+
+
+Status       Local     Remote                    Network
+
+-------------------------------------------------------------------------------
+OK           P:        \\DC01\Public             Microsoft Windows Network
+OK           S:        \\DC01\Departments\Ops    Microsoft Windows Network
+The command completed successfully.
+
+=== gpresult /r /scope:user ===
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?10/?2026 at 3:48:17 AM
+
+
+RSOP data for ITLAB\rahim.uddin on WS-OPS-01 : Logging Mode
+------------------------------------------------------------
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.19045
+Site Name:                   N/A
+Roaming Profile:             N/A
+Local Profile:               C:\Users\rahim.uddin
+Connected over a slow link?: No
+
+
+USER SETTINGS
+--------------
+    CN=Rahim Uddin,OU=Ops,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    Last time Group Policy was applied: 12/10/2026 at 3:44:36 AM
+    Group Policy was applied from:      DC01.itlab.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        ITLAB
+    Domain Type:                        Windows 2008 or later
+    
+    Applied Group Policy Objects
+    -----------------------------
+        USR - Ops Restrictions
+        USR - Corporate Wallpaper
+        USR - Drive Mappings
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The user is a part of the following security groups
+    ---------------------------------------------------
+        Domain Users
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\INTERACTIVE
+        CONSOLE LOGON
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        LOCAL
+        SG-Ops-Users
+        SG-All-Staff
+        Authentication authority asserted identity
+        Medium Mandatory Level
+        

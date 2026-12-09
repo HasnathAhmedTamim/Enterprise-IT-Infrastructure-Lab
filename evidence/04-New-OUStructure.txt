@@ -1,0 +1,84 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210033316
+Username: ITLAB\Administrator
+RunAs User: ITLAB\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 1184
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> Creating OUs
+==> Creating OUs
+    created: OU=ITLab,DC=itlab,DC=local
+    created: OU=ITLab,DC=itlab,DC=local
+    created: OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=Groups,OU=ITLab,DC=itlab,DC=local
+    created: OU=Groups,OU=ITLab,DC=itlab,DC=local
+    created: OU=Workstations,OU=ITLab,DC=itlab,DC=local
+    created: OU=Workstations,OU=ITLab,DC=itlab,DC=local
+    created: OU=Servers,OU=ITLab,DC=itlab,DC=local
+    created: OU=Servers,OU=ITLab,DC=itlab,DC=local
+    created: OU=Disabled Users,OU=ITLab,DC=itlab,DC=local
+    created: OU=Disabled Users,OU=ITLab,DC=itlab,DC=local
+    created: OU=Ops,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=Ops,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=HR,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=HR,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=IT,OU=Departments,OU=ITLab,DC=itlab,DC=local
+    created: OU=IT,OU=Departments,OU=ITLab,DC=itlab,DC=local
+==> Creating security groups
+==> Creating security groups
+    created: SG-All-Staff
+    created: SG-All-Staff
+    created: SG-Ops-Users
+    created: SG-Ops-Users
+    created: SG-HR-Users
+    created: SG-HR-Users
+    created: SG-IT-Users
+    created: SG-IT-Users
+    created: SG-IT-Admins
+    created: SG-IT-Admins
+==> Nesting department groups into SG-All-Staff
+==> Nesting department groups into SG-All-Staff
+    nested : SG-Ops-Users -> SG-All-Staff
+    nested : SG-Ops-Users -> SG-All-Staff
+    nested : SG-HR-Users -> SG-All-Staff
+    nested : SG-HR-Users -> SG-All-Staff
+    nested : SG-IT-Users -> SG-All-Staff
+    nested : SG-IT-Users -> SG-All-Staff
+==> Redirecting default Computers container to OU=Workstations,OU=ITLab,DC=itlab,DC=local
+==> Redirecting default Computers container to OU=Workstations,OU=ITLab,DC=itlab,DC=local
+Redirection was successful.
+
+
+==> Done. OU tree:
+
+==> Done. OU tree:
+
+Name           DistinguishedName
+----           -----------------
+Departments    OU=Departments,OU=ITLab,DC=itlab,DC=local
+Disabled Users OU=Disabled Users,OU=ITLab,DC=itlab,DC=local
+Groups         OU=Groups,OU=ITLab,DC=itlab,DC=local
+HR             OU=HR,OU=Departments,OU=ITLab,DC=itlab,DC=local
+IT             OU=IT,OU=Departments,OU=ITLab,DC=itlab,DC=local
+ITLab          OU=ITLab,DC=itlab,DC=local
+Ops            OU=Ops,OU=Departments,OU=ITLab,DC=itlab,DC=local
+Servers        OU=Servers,OU=ITLab,DC=itlab,DC=local
+Workstations   OU=Workstations,OU=ITLab,DC=itlab,DC=local
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261210033324
+**********************

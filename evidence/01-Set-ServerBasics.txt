@@ -1,0 +1,39 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261210025751
+Username: DC01\Administrator
+RunAs User: DC01\Administrator
+Configuration Name: 
+Machine: DC01 (Microsoft Windows NT 10.0.20348.0)
+Host Application: powershell.exe -so -NoLogo -NoProfile
+Process ID: 1100
+PSVersion: 5.1.20348.558
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.20348.558
+BuildVersion: 10.0.20348.558
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+==> Configuring network adapter 'Ethernet'
+==> Configuring network adapter 'Ethernet'
+==> Setting time zone to 'Bangladesh Standard Time'
+==> Setting time zone to 'Bangladesh Standard Time'
+
+
+InterfaceAlias     : Ethernet
+IPv4Address        : {192.168.10.10}
+IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55?55;C?8;@B8;:8;55;")}
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "3", CreationClassName = "", SystemCreationClassName = "",
+                     SystemName = "23"), MSFT_DNSClientServerAddress (Name = "3", CreationClassName = "",
+                     SystemCreationClassName = "", SystemName = "2")}
+
+
+
+==> Computer is already named 'DC01'. Done.
+==> Computer is already named 'DC01'. Done.
+**********************
+Windows PowerShell transcript end
+End time: 20261210025810
+**********************
