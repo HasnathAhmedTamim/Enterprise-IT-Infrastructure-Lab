@@ -78,4 +78,4 @@ line vty 0 15
  exit
 
 end
-copy running-config startup-config
+write memory

@@ -11,7 +11,7 @@
 ! license boot module c2900 technology-package securityk9
 !   (type "yes" to accept)
 ! end
-! copy running-config startup-config
+! write memory
 ! reload
 ! After reboot, verify with:  show version   (securityk9 = Permanent/Evaluation, active)
 ! ---------------------------------------------------------------------
@@ -130,7 +130,7 @@ interface GigabitEthernet0/1
  exit
 
 end
-copy running-config startup-config
+write memory
 
 ! ---- Verify ----
 ! show ip interface brief

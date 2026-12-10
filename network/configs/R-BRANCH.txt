@@ -10,7 +10,7 @@
 ! configure terminal
 ! license boot module c2900 technology-package securityk9
 ! end
-! copy running-config startup-config
+! write memory
 ! reload
 ! ---------------------------------------------------------------------
 
@@ -112,4 +112,4 @@ interface GigabitEthernet0/1
  exit
 
 end
-copy running-config startup-config
+write memory

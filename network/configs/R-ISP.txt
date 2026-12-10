@@ -32,4 +32,4 @@ interface Loopback0
  exit
 
 end
-copy running-config startup-config
+write memory
