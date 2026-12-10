@@ -46,19 +46,19 @@ Packet Tracer is free. Sign up at Cisco Networking Academy (netacad.com) and dow
 ## 3. Build it
 
 1. Place devices: **3× 2911 routers** (R-HQ, R-BRANCH, R-ISP), **2× 2960-24TT switches**, **5 PCs** (3 at HQ, 2 at Branch).
-2. Cable with **Copper Straight-Through**:
+2. Cable the devices. Router ↔ router links need **Copper Cross-Over** (Packet Tracer keeps them down with straight-through); everything else is **Copper Straight-Through**:
 
-| From | To |
-|---|---|
-| R-HQ G0/0 | SW-HQ Gi0/1 |
-| R-HQ G0/1 | R-ISP G0/0 |
-| R-BRANCH G0/0 | SW-BRANCH Gi0/1 |
-| R-BRANCH G0/1 | R-ISP G0/1 |
-| HQ PC-OPS | SW-HQ Fa0/1 |
-| HQ PC-HR | SW-HQ Fa0/9 |
-| HQ PC-IT | SW-HQ Fa0/17 |
-| Branch PC-OPS | SW-BRANCH Fa0/1 |
-| Branch PC-HR | SW-BRANCH Fa0/13 |
+| From | To | Cable |
+|---|---|---|
+| R-HQ G0/0 | SW-HQ Gi0/1 | Straight-through |
+| R-HQ G0/1 | R-ISP G0/0 | **Cross-over** |
+| R-BRANCH G0/0 | SW-BRANCH Gi0/1 | Straight-through |
+| R-BRANCH G0/1 | R-ISP G0/1 | **Cross-over** |
+| HQ PC-OPS | SW-HQ Fa0/1 | Straight-through |
+| HQ PC-HR | SW-HQ Fa0/9 | Straight-through |
+| HQ PC-IT | SW-HQ Fa0/17 | Straight-through |
+| Branch PC-OPS | SW-BRANCH Fa0/1 | Straight-through |
+| Branch PC-HR | SW-BRANCH Fa0/13 | Straight-through |
 
 3. **Enable the security license on R-HQ and R-BRANCH first** (see the top of their config files), then `reload`. Without it the `crypto` commands don't exist. This is the step people most often get stuck on.
 4. Open each device → **CLI** tab and paste its config from `network/configs/`:
@@ -82,7 +82,7 @@ Packet Tracer is free. Sign up at Cisco Networking Academy (netacad.com) and dow
 | 9 | SSH management | HQ PC-IT → Desktop → Command Prompt → `ssh -l admin 10.10.30.1` | Login prompt |
 | 10 | Port security | `show port-security` | Sticky MACs learned |
 
-**Bonus screenshot:** switch to **Simulation mode**, filter on ICMP, and ping HQ → Branch. Click the packet at R-HQ: the outbound PDU shows the **ESP** header, which proves the traffic is encrypted.
+**Bonus screenshot:** switch to **Simulation mode**, filter on ICMP, and ping HQ → Branch. Click the packet at R-ISP: the PDU (outer IPs 203.0.113.1 → 198.51.100.1, protocol 50) shows the **ESP** header, which proves the traffic is encrypted.
 
 ## 5. Save your work
 
@@ -97,3 +97,4 @@ Packet Tracer is free. Sign up at Cisco Networking Academy (netacad.com) and dow
 | Inter-VLAN ping fails | Check `show ip interface brief` on the router: subinterfaces up? PCs' gateway correct? |
 | VPN ping fails forever | ACL 110 must mirror on both sides; pre-shared key and peer IPs must match; NAT ACL 120 must **deny** VPN traffic first |
 | `ping 8.8.8.8` fails | `ip nat inside` / `ip nat outside` on the wrong interfaces, or missing default route |
+| WAN link stays red between routers | Use a Copper Cross-Over cable for router ↔ router links |
