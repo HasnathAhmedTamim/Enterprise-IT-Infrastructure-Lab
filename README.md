@@ -27,7 +27,7 @@ Built to practise the day-to-day work of an IT support / system administration r
 
 ### Part 2 — Network (Cisco Packet Tracer)
 
-> Status: device configs and test plan are ready in [`network/configs`](network/configs) and [`docs/02-packet-tracer-guide.md`](docs/02-packet-tracer-guide.md); the `.pkt` file and screenshots are added once built in Packet Tracer.
+> Built and tested in Packet Tracer 9.0.1. Open [`network/ITLab-TwoBranch.pkt`](network/ITLab-TwoBranch.pkt); device configs are in [`network/configs`](network/configs) and the build/test guide in [`docs/02-packet-tracer-guide.md`](docs/02-packet-tracer-guide.md).
 
 | Area | What was done |
 |---|---|
@@ -68,7 +68,7 @@ enterprise-it-lab/
 ├── data/users.csv                     # sample employees
 ├── network/
 │   ├── configs/                       # R-HQ, R-BRANCH, R-ISP, SW-HQ, SW-BRANCH
-│   └── ITLab-TwoBranch.pkt            # Packet Tracer file (add after building)
+│   └── ITLab-TwoBranch.pkt            # built Packet Tracer network
 ├── docs/
 │   ├── 01-windows-server-guide.md     # step-by-step build guide
 │   ├── 02-packet-tracer-guide.md      # topology, IP plan, tests
@@ -114,6 +114,19 @@ The Windows part was built end-to-end on Hyper-V and every policy was verified o
 | Fine-grained policy for IT admins | ✅ `PSO-IT-Admins`: 14 chars, lockout after 3 |
 | Offboarding | ✅ account disabled, groups removed, moved to `Disabled Users`, clearance record written |
 
+The network part was built in Packet Tracer and all tests from the guide pass:
+
+| Check | Result |
+|---|---|
+| VLANs and 802.1Q trunks | ✅ PCs in the right VLANs on both switches, Gi0/1 trunking |
+| DHCP per VLAN | ✅ PCs received 10.10.10.11, 10.10.20.11, 10.10.30.11, 10.20.10.11, 10.20.20.11 |
+| Inter-VLAN routing | ✅ HQ Ops → HQ HR ping succeeds |
+| Internet via NAT/PAT | ✅ `ping 8.8.8.8` succeeds, PAT entries on R-HQ |
+| Site-to-site IPsec VPN | ✅ HQ → Branch ping succeeds once the tunnel is up; `QM_IDLE`, encaps/decaps counters rise |
+| Encryption on the wire | ✅ Simulation mode shows ESP (protocol 50) between the public IPs at R-ISP |
+| ISP isolation | ✅ R-ISP has no routes to any 10.x network |
+| SSH v2 management, port security | ✅ SSH reaches the login prompt; sticky MACs learned |
+
 ## Screenshots
 
 **Active Directory — department OUs and users**
@@ -138,6 +151,19 @@ The Windows part was built end-to-end on Hyper-V and every policy was verified o
 
 **Active Directory audit report**
 ![AD report](screenshots/13-ad-report.png)
+
+**Packet Tracer — two-branch network**
+![Topology](screenshots/20-pt-topology.png)
+
+| VPN ping HQ → Branch (tunnel builds, then replies) | ESP-encrypted packet crossing the ISP |
+|---|---|
+| ![VPN ping](screenshots/25-vpn-ping.png) | ![ESP](screenshots/26-esp-simulation.png) |
+
+| VLANs and trunk | IPsec SA counters | NAT translations |
+|---|---|---|
+| ![VLAN](screenshots/21-show-vlan-trunk.png) | ![IPsec](screenshots/24-crypto-ipsec-sa.png) | ![NAT](screenshots/23-nat-translations.png) |
+
+All Packet Tracer screenshots are listed in [`screenshots/README.md`](screenshots/README.md).
 
 ## Automated build on Hyper-V
 
